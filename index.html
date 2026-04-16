@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>ÇARK</title>
+<style>
+body {
+    margin: 0;
+    text-align: center;
+    background: #121212;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    margin-top: 20px;
+    font-size: 40px;
+}
+
+#container {
+    position: relative;
+    width: 320px;
+    margin: 30px auto;
+}
+
+#wheel {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    border: 8px solid white;
+    position: relative;
+    overflow: hidden;
+    transition: transform 4s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.slice {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    transform-origin: 100% 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#pointer {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 25px solid red;
+}
+
+input, button {
+    padding: 10px;
+    font-size: 16px;
+    margin: 5px;
+    border-radius: 6px;
+    border: none;
+}
+
+button {
+    cursor: pointer;
+    background: #00c853;
+    color: white;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 28px;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h1>ÇARK</h1>
+
+<div id="container">
+    <div id="pointer"></div>
+    <div id="wheel"></div>
+</div>
+
+<input type="text" id="input1" placeholder="1. isim">
+<input type="text" id="input2" placeholder="2. isim">
+<br>
+<button onclick="spin()">Çevir</button>
+
+<div id="result"></div>
+
+<script>
+let options = ["Ali", "Veli", "Ahmet", "Mehmet", "Luxy"];
+let wheel = document.getElementById("wheel");
+
+// çark oluştur
+for (let i = 0; i < options.length; i++) {
+    let slice = document.createElement("div");
+    slice.className = "slice";
+    slice.style.background = `hsl(${i * 360 / options.length}, 70%, 50%)`;
+    slice.style.transform = `rotate(${i * (360 / options.length)}deg) skewY(-60deg)`;
+    slice.innerText = options[i];
+    wheel.appendChild(slice);
+}
+
+let currentRotation = 0;
+
+function spin() {
+    let input1 = document.getElementById("input1").value.toLowerCase();
+    let input2 = document.getElementById("input2").value.toLowerCase();
+
+    let result;
+
+    // HİLE 😈
+    if (input1 === "luxy" || input2 === "luxy") {
+        result = "Luxy";
+    } else {
+        result = options[Math.floor(Math.random() * options.length)];
+    }
+
+    let index = options.indexOf(result);
+    let sliceDeg = 360 / options.length;
+
+    let targetDeg = 3600 + (360 - (index * sliceDeg) - sliceDeg / 2);
+
+    currentRotation += targetDeg;
+    wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+    setTimeout(() => {
+        document.getElementById("result").innerText = "Sonuç: " + result;
+    }, 4000);
+}
+</script>
+
+</body>
+</html>
